@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#293a28">
+  <meta name="description" content="Aries’ Kitchen: 444 Ways to Savor — a page-turning digital cookbook.">
+  <title>Aries’ Kitchen — Digital Cookbook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="book-data.js"></script>
+  <script defer src="book.js"></script>
+</head>
+<body>
+  <main class="reader" id="reader">
+    <section class="cover-screen" id="cover-screen" aria-label="Cookbook cover">
+      <div class="cover-frame">
+        <img class="cover-art" src="assets/cover.png" alt="Aries’ Kitchen cookbook cover">
+      </div>
+      <button class="open-book" id="open-book" type="button">Open the cookbook <span aria-hidden="true">↗</span></button>
+      <p class="cover-caption">A digital cookbook by Aries Greyson · First Edition · 2026</p>
+    </section>
+
+    <section class="book-screen is-hidden" id="book-screen" aria-label="Cookbook reader">
+      <div class="reader-toolbar">
+        <button class="tool-button" id="contents-button" type="button" aria-controls="contents-drawer" aria-expanded="false">Contents</button>
+        <div class="reader-brand"><span>Aries’ Kitchen</span><small>444 Ways to Savor</small></div>
+        <button class="tool-button" id="search-button" type="button" aria-controls="search-panel" aria-expanded="false">Find a recipe</button>
+      </div>
+
+      <div class="book-stage">
+        <button class="turn-button turn-prev" id="prev-page" type="button" aria-label="Previous page">‹</button>
+        <article class="recipe-page" id="page-card" aria-live="polite"></article>
+        <button class="turn-button turn-next" id="next-page" type="button" aria-label="Next page">›</button>
+      </div>
+
+      <div class="reader-footer">
+        <button class="tool-button" id="back-cover" type="button">Back to cover</button>
+        <span class="page-counter" id="page-counter"></span>
+        <div class="page-controls"><button id="bookmark-page" class="tool-button bookmark-button" type="button" aria-pressed="false">☆ Save page</button></div>
+      </div>
+
+      <aside class="drawer is-hidden" id="contents-drawer" aria-label="Book contents">
+        <div class="drawer-heading"><h2>Contents</h2><button class="close-button" data-close="contents-drawer" aria-label="Close contents">×</button></div>
+        <p class="drawer-intro">Choose a chapter to turn to its opening page.</p>
+        <nav id="chapter-list" class="chapter-list"></nav>
+      </aside>
+
+      <aside class="search-panel is-hidden" id="search-panel" aria-label="Find a recipe">
+        <div class="drawer-heading"><h2>Find a recipe</h2><button class="close-button" data-close="search-panel" aria-label="Close search">×</button></div>
+        <label class="search-label" for="recipe-search">Recipe name or ingredient</label>
+        <input id="recipe-search" type="search" autocomplete="off" placeholder="Try ‘cheddar’ or ‘blueberry’">
+        <div id="search-results" class="search-results" role="listbox" aria-label="Recipe search results"></div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
+
